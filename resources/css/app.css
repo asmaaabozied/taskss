@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    background-color: #050403;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+.font-calligraphy {
+  font-family: 'Amiri', serif;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.gold-text-gradient {
+  background: linear-gradient(180deg, #FFF3C4 0%, #E7C26B 48%, #B8862D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-cta-btn {
+  background: linear-gradient(180deg, #F5DA93 0%, #DFB55B 52%, #C18F30 100%);
+  color: #161005;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 224, 0.7),
+    0 6px 22px rgba(212, 175, 55, 0.28);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gold-cta-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 224, 0.85),
+    0 8px 28px rgba(229, 190, 103, 0.38);
+}
+
+.gold-cta-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.gold-cta-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.option-pill {
+  background: rgba(14, 12, 9, 0.84);
+  border: 1px solid rgba(176, 138, 63, 0.72);
+  backdrop-filter: blur(6px);
+  transition: all 0.18s ease;
+}
+
+.option-pill:hover {
+  border-color: rgba(240, 206, 126, 0.95);
+  background: rgba(30, 24, 15, 0.9);
+}
+
+.option-pill-selected {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.14) 0%, rgba(235, 195, 105, 0.28) 100%);
+  border-color: #F5DA93;
+  box-shadow:
+    0 0 18px rgba(229, 190, 103, 0.24),
+    inset 0 0 0 1px rgba(245, 218, 147, 0.35);
+}
+
+.phone-card-shell {
+  background-color: #090807;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.92),
+    0 0 50px rgba(212, 175, 55, 0.09);
+}
+
+/* Smooth screen transition */
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0b09;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(196, 151, 61, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 190, 103, 0.75);
+}
