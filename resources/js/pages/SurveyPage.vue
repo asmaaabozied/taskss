@@ -58,21 +58,19 @@
           key="start"
           class="relative z-10 flex-1 flex flex-col justify-between"
         >
-          <div class="px-6 pt-8">
+          <div class="flex-1 flex flex-col items-center justify-center px-7 pt-6 pb-4 text-center">
             <BrandHeader />
-          </div>
 
-          <div class="px-7 pb-4 pt-6 flex flex-col items-center text-center">
-            <h1 class="text-[26px] leading-[1.4] font-extrabold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+            <h1 class="mt-5 text-[25px] leading-[1.4] font-extrabold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
               {{ survey.title }}
             </h1>
-            <p class="mt-3 text-[15px] font-medium text-[#D9C79E]">
+            <p class="mt-2.5 text-[15px] font-medium text-[#D9C79E]">
               {{ survey.subtitle }}
             </p>
 
             <button
               type="button"
-              class="gold-cta-btn mt-8 w-full py-3.5 rounded-xl font-extrabold text-[17px] cursor-pointer"
+              class="gold-cta-btn mt-7 w-full py-3.5 rounded-xl font-extrabold text-[17px] cursor-pointer"
               @click="startSurvey"
             >
               ابدأ الاستبيان
@@ -86,15 +84,15 @@
         <section
           v-else-if="screen === 'question' && currentQuestion"
           :key="'q-' + currentQuestion.id"
-          class="relative z-10 flex-1 flex flex-col justify-between px-5 pt-4 pb-6"
+          class="relative z-10 flex-1 flex flex-col justify-between px-4 sm:px-5 pt-3 pb-4"
         >
-          <div>
+          <div class="shrink-0">
             <!-- Top Navigation & Progress Bar (LTR layout to match screenshot: ← on left, 1/8 + gold progress bar) -->
-            <div dir="ltr" class="flex items-center justify-between gap-3 mb-2">
+            <div dir="ltr" class="flex items-center justify-between gap-3 mb-1">
               <button
                 type="button"
                 aria-label="العودة"
-                class="w-9 h-9 rounded-full flex items-center justify-center text-[#F3D58D] hover:bg-[#D4AF37]/15 active:scale-95 transition cursor-pointer"
+                class="w-8 h-8 rounded-full flex items-center justify-center text-[#F3D58D] hover:bg-[#D4AF37]/15 active:scale-95 transition cursor-pointer"
                 @click="goBack"
               >
                 <ArrowLeft class="w-5 h-5" />
@@ -112,7 +110,7 @@
                 </div>
               </div>
 
-              <div class="w-9"></div>
+              <div class="w-8"></div>
             </div>
 
             <!-- Compact Brand Header -->
@@ -120,15 +118,15 @@
           </div>
 
           <!-- Question & Options / Textarea -->
-          <div class="flex-1 flex flex-col justify-center mt-2">
-            <h2 class="text-[19px] font-bold text-white text-center leading-relaxed px-1 mb-5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          <div class="flex-1 flex flex-col justify-center mt-1 min-h-0">
+            <h2 class="text-[17px] sm:text-[18px] font-bold text-white text-center leading-snug px-1 mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
               {{ currentQuestion.text }}
             </h2>
 
             <!-- Single-Choice Options (Q1 - Q7) -->
             <div
               v-if="currentQuestion.type === 'single_choice'"
-              class="flex flex-col gap-2.5"
+              class="flex flex-col gap-2"
               role="radiogroup"
               :aria-label="currentQuestion.text"
             >
@@ -138,7 +136,7 @@
                 type="button"
                 role="radio"
                 :aria-checked="selectedOptionId(currentQuestion.id) === opt.id"
-                class="option-pill relative w-full py-3 px-4 rounded-xl flex items-center justify-between cursor-pointer text-right"
+                class="option-pill relative w-full py-2.5 px-3.5 rounded-xl flex items-center justify-start gap-3 cursor-pointer text-right"
                 :class="{
                   'option-pill-selected': selectedOptionId(currentQuestion.id) === opt.id,
                 }"
@@ -159,9 +157,9 @@
                   ></span>
                 </span>
 
-                <!-- Centered Option Label -->
+                <!-- Right-Aligned Option Label next to the radio circle -->
                 <span
-                  class="flex-1 text-center text-[15px] font-semibold pl-[18px]"
+                  class="flex-1 text-right text-[14.5px] sm:text-[15px] font-semibold leading-snug"
                   :class="
                     selectedOptionId(currentQuestion.id) === opt.id
                       ? 'text-[#FFF4D2]'
@@ -177,12 +175,12 @@
             <div v-else class="flex flex-col">
               <textarea
                 v-model="answers[currentQuestion.id].text_answer"
-                rows="5"
+                rows="4"
                 maxlength="2000"
                 placeholder="اكتب ملاحظاتك هنا..."
-                class="w-full rounded-xl bg-[#0E0C0A]/88 border border-[#B08A3F]/80 focus:border-[#F5DA93] focus:outline-none focus:ring-2 focus:ring-[#E5BE67]/25 px-4 py-3.5 text-[15px] text-white placeholder-[#8D7D5E] leading-relaxed resize-none transition"
+                class="w-full rounded-xl bg-[#0E0C0A]/88 border border-[#B08A3F]/80 focus:border-[#F5DA93] focus:outline-none focus:ring-2 focus:ring-[#E5BE67]/25 px-4 py-3 text-[15px] text-white placeholder-[#8D7D5E] leading-relaxed resize-none transition"
               ></textarea>
-              <div class="mt-2 flex items-center justify-between text-xs text-[#9C8B68]">
+              <div class="mt-1.5 flex items-center justify-between text-xs text-[#9C8B68]">
                 <span>اختياري — يسعدنا سماع اقتراحاتك</span>
                 <span class="tabular-nums">
                   {{ (answers[currentQuestion.id]?.text_answer || '').length }} / 2000
@@ -193,18 +191,19 @@
             <!-- Validation / API Error Message -->
             <p
               v-if="stepError"
-              class="mt-3 text-center text-xs font-semibold text-amber-300 bg-amber-950/50 border border-amber-500/35 rounded-lg py-2 px-3"
+              class="mt-2.5 text-center text-xs font-semibold text-amber-300 bg-amber-950/50 border border-amber-500/35 rounded-lg py-1.5 px-3"
             >
               {{ stepError }}
             </p>
           </div>
 
           <!-- Bottom Primary Action Button -->
-          <div class="pt-5">
+          <div class="pt-3 shrink-0">
             <button
               v-if="!isLastQuestion"
               type="button"
-              class="gold-cta-btn w-full py-3.5 rounded-xl font-extrabold text-[17px] cursor-pointer"
+              :disabled="!canProceed"
+              class="gold-cta-btn w-full py-3 rounded-xl font-extrabold text-[16px] cursor-pointer"
               @click="goNext"
             >
               التالي
@@ -212,7 +211,7 @@
             <button
               v-else
               type="button"
-              class="gold-cta-btn w-full py-3.5 rounded-xl font-extrabold text-[17px] cursor-pointer"
+              class="gold-cta-btn w-full py-3 rounded-xl font-extrabold text-[16px] cursor-pointer"
               @click="submitSurvey"
             >
               إرسال
@@ -226,13 +225,11 @@
           key="analyzing"
           class="relative z-10 flex-1 flex flex-col justify-between"
         >
-          <div class="px-6 pt-6">
+          <div class="flex-1 flex flex-col items-center justify-center px-8 pt-6 pb-4 text-center">
             <BrandHeader compact />
-          </div>
 
-          <div class="px-8 flex flex-col items-center text-center">
             <!-- Golden circular spinner ring matching screenshot -->
-            <div class="relative w-20 h-20 flex items-center justify-center">
+            <div class="mt-7 relative w-20 h-20 flex items-center justify-center">
               <div class="absolute inset-0 rounded-full border-[4px] border-[#3A2D18]"></div>
               <div
                 class="absolute inset-0 rounded-full border-[4px] border-transparent border-t-[#F5DA93] border-r-[#C89B3C] animate-spin"
@@ -241,7 +238,7 @@
               <div class="w-10 h-10 rounded-full bg-[#D4AF37]/10 blur-md"></div>
             </div>
 
-            <h2 class="mt-7 text-[22px] font-extrabold text-white">
+            <h2 class="mt-6 text-[22px] font-extrabold text-white">
               جاري تحليل البيانات...
             </h2>
             <p class="mt-2 text-sm text-[#D6C296]">
@@ -249,7 +246,7 @@
             </p>
 
             <!-- Animated Golden Progress Bar -->
-            <div class="mt-8 w-full max-w-[260px] h-1.5 rounded-full bg-[#241D13] overflow-hidden border border-[#C8A24A]/20">
+            <div class="mt-7 w-full max-w-[260px] h-1.5 rounded-full bg-[#241D13] overflow-hidden border border-[#C8A24A]/20">
               <div
                 class="h-full rounded-full bg-gradient-to-l from-[#FFF0BE] via-[#E5BE67] to-[#B8862D] transition-all duration-300"
                 :style="{ width: analyzeProgress + '%' }"
@@ -266,27 +263,25 @@
           key="thankyou"
           class="relative z-10 flex-1 flex flex-col justify-between"
         >
-          <div class="px-6 pt-6">
+          <div class="flex-1 flex flex-col items-center justify-center px-7 pt-5 pb-4 text-center">
             <BrandHeader compact />
-          </div>
 
-          <div class="px-7 flex flex-col items-center text-center">
             <!-- Golden Checkmark Circle Icon -->
             <div
-              class="w-20 h-20 rounded-full border-[3px] border-[#E8C56E] bg-[#D4AF37]/10 flex items-center justify-center shadow-[0_0_32px_rgba(229,190,103,0.28)]"
+              class="mt-6 w-20 h-20 rounded-full border-[3px] border-[#E8C56E] bg-[#D4AF37]/10 flex items-center justify-center shadow-[0_0_32px_rgba(229,190,103,0.28)]"
             >
               <Check class="w-10 h-10 text-[#F5DA93]" :stroke-width="2.75" />
             </div>
 
-            <h2 class="mt-6 text-[28px] font-extrabold text-white">
+            <h2 class="mt-5 text-[28px] font-extrabold text-white">
               شكراً لك!
             </h2>
-            <p class="mt-2.5 text-[15px] leading-relaxed text-[#DFCFA8] max-w-[280px]">
+            <p class="mt-2 text-[15px] leading-relaxed text-[#DFCFA8] max-w-[280px]">
               تم استلام إجاباتك بنجاح ونقدر مشاركتك معنا
             </p>
 
             <div
-              class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1C160C] border border-[#C8A24A]/35 text-xs text-[#E8C56E]"
+              class="mt-3.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1C160C] border border-[#C8A24A]/35 text-xs text-[#E8C56E]"
             >
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               <span>تم حفظ إجاباتك في النظام</span>
@@ -294,7 +289,7 @@
 
             <button
               type="button"
-              class="gold-cta-btn mt-8 w-full py-3.5 rounded-xl font-extrabold text-[16px] cursor-pointer"
+              class="gold-cta-btn mt-7 w-full py-3.5 rounded-xl font-extrabold text-[16px] cursor-pointer"
               @click="resetToStart"
             >
               العودة إلى الرئيسية
@@ -330,6 +325,14 @@ const answers = reactive({});
 const totalQuestions = computed(() => survey.value?.questions?.length || 0);
 const currentQuestion = computed(() => survey.value?.questions?.[currentIndex.value] || null);
 const isLastQuestion = computed(() => currentIndex.value === totalQuestions.value - 1);
+const canProceed = computed(() => {
+  const q = currentQuestion.value;
+  if (!q) return false;
+  if (q.type === 'single_choice' && q.is_required) {
+    return Boolean(answers[q.id]?.option_id);
+  }
+  return true;
+});
 const progressPercent = computed(() => {
   if (!totalQuestions.value) return 0;
   return Math.round(((currentIndex.value + 1) / totalQuestions.value) * 100);

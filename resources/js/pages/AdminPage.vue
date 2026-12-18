@@ -93,12 +93,8 @@
       <header class="sticky top-0 z-30 bg-[#0B0907]/90 backdrop-blur-md border-b border-[#C8A24A]/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div
-              class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F3D58D] to-[#B8862D] text-[#140E04] font-calligraphy font-bold text-xl flex items-center justify-center shadow"
-            >
-              إ
-            </div>
-            <div>
+            <BrandHeader variant="mini" />
+            <div class="border-r border-[#C8A24A]/25 pr-3">
               <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">
                 لوحة تحكم استبيان إيمان
               </h1>

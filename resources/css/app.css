@@ -46,8 +46,10 @@
 }
 
 .gold-cta-btn:disabled {
-  opacity: 0.55;
+  opacity: 0.4;
   cursor: not-allowed;
+  filter: grayscale(0.25);
+  box-shadow: none;
 }
 
 .option-pill {
