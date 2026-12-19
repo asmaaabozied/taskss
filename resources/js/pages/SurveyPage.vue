@@ -62,23 +62,38 @@
           class="relative z-10 flex-1 flex flex-col justify-between overflow-hidden bg-[#090807]"
         >
           <div class="flex-1 flex flex-col items-center text-center">
-            <!-- Unified Seamless Hero Composite (Logos + Graduate + University + Wattan Booth) -->
+            <!-- Unified Seamless Hero Composite (Logos + Graduate + University + Wattan Booth + Full Lit Floor & Robot) -->
             <div class="relative w-full overflow-hidden">
               <img
-                src="/images/start-hero-composite.jpg?v=1"
+                src="/images/start-hero-composite.jpg?v=2"
                 alt="مبادرة كشك وطن - إيمان"
                 class="w-full h-auto block select-none"
               />
-              <!-- Silky bottom fade melting the lit booth floor into the dark obsidian canvas -->
+              <!-- Ultra-light bottom edge feather (keeps full lit floor, chair legs, and standing robot 100% bright & visible) -->
               <div
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090807] via-[#090807]/65 to-transparent"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[#090807] via-[#090807]/35 to-transparent"
               ></div>
             </div>
 
-            <!-- Title, Royal Vision Copy Box & Gold CTA matching the exact reference style -->
-            <div class="-mt-5 relative z-10 w-full px-5 pb-3 flex flex-col items-center">
-              <h1 class="text-[22px] sm:text-[24px] leading-[1.3] font-extrabold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-                {{ survey.title }}
+            <!-- Title with Real SVG Jordan Flag (never renders as "JO"), Royal Vision Copy Box & Gold CTA -->
+            <div class="mt-1 relative z-10 w-full px-5 pb-3 flex flex-col items-center">
+              <h1 class="inline-flex items-center justify-center gap-2.5 text-[22px] sm:text-[24px] leading-[1.3] font-extrabold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                <span>{{ (survey.title || 'مبادرة كشك وطن').replace(/🇯🇴/g, '').trim() }}</span>
+                <svg
+                  class="w-8 h-[20px] rounded-[3px] shadow-[0_2px_8px_rgba(0,0,0,0.65)] shrink-0"
+                  viewBox="0 0 36 22"
+                  aria-label="علم الأردن"
+                  role="img"
+                >
+                  <rect width="36" height="7.34" y="0" fill="#0B0B0B" />
+                  <rect width="36" height="7.34" y="7.33" fill="#FFFFFF" />
+                  <rect width="36" height="7.34" y="14.66" fill="#007A3D" />
+                  <polygon points="0,0 16.5,11 0,22" fill="#CE1126" />
+                  <polygon
+                    points="5.8,8.5 6.38,9.95 7.9,9.62 6.82,10.75 7.82,11.95 6.32,11.52 5.8,13.0 5.28,11.52 3.78,11.95 4.78,10.75 3.7,9.62 5.22,9.95"
+                    fill="#FFFFFF"
+                  />
+                </svg>
               </h1>
 
               <div
