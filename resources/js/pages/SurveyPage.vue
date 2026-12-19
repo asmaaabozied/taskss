@@ -65,7 +65,7 @@
             <!-- Unified Seamless Hero Composite (Logos + Graduate + University + Full Wattan Booth + Full Reflective Floor & Full Standing Robot) -->
             <div class="relative w-full overflow-hidden">
               <img
-                src="/images/start-hero-composite.jpg?v=3"
+                src="/images/start-hero-composite.jpg?v=4"
                 alt="مبادرة كشك وطن - إيمان"
                 class="w-full h-auto block select-none"
               />
