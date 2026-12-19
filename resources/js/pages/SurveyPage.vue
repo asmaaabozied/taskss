@@ -5,17 +5,17 @@
       class="phone-card-shell relative w-full min-h-[100dvh] sm:min-h-[780px] sm:max-w-[420px] sm:rounded-[30px] sm:border sm:border-[#C8A24A]/35 flex flex-col overflow-hidden"
     >
       <!-- Hero Campus & Graduate Background Layer -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-[360px] overflow-hidden z-0">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-[350px] overflow-hidden z-0">
         <img
-          src="/images/hero-booth-gold.png?v=2"
+          src="/images/hero-campus-gold.png?v=2"
           alt=""
-          class="w-full h-full object-cover object-top opacity-95"
+          class="w-full h-full object-cover object-top opacity-85 scale-[1.03]"
         />
         <div
-          class="absolute inset-0 bg-gradient-to-b from-[#090807]/10 via-[#090807]/18 to-[#090807]"
+          class="absolute inset-0 bg-gradient-to-b from-[#090807]/30 via-[#090807]/25 to-[#090807]"
         ></div>
         <div
-          class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#090807] via-[#090807]/85 to-transparent"
+          class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090807] via-[#090807]/90 to-transparent"
         ></div>
       </div>
 
@@ -56,28 +56,43 @@
         <section
           v-if="screen === 'start'"
           key="start"
-          class="relative z-10 flex-1 flex flex-col justify-between"
+          class="relative z-10 flex-1 flex flex-col justify-between overflow-hidden"
         >
-          <div class="flex-1 flex flex-col items-center justify-center px-6 pt-5 pb-3 text-center">
+          <!-- Subtle Wattan Booth backdrop behind title & intro card -->
+          <div class="pointer-events-none absolute inset-x-0 top-[35%] bottom-[11%] z-0 overflow-hidden">
+            <img
+              src="/images/wattan-booth-bg.png?v=1"
+              alt=""
+              class="w-full h-full object-cover object-center opacity-[0.38]"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-[#090807] via-[#090807]/20 to-[#090807]"
+            ></div>
+            <div
+              class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_32%,#090807_94%)]"
+            ></div>
+          </div>
+
+          <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pt-5 pb-3 text-center">
             <BrandHeader />
 
-            <h1 class="mt-3.5 text-[22px] sm:text-[24px] leading-[1.35] font-extrabold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+            <h1 class="mt-3.5 text-[22px] sm:text-[24px] leading-[1.35] font-extrabold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
               {{ survey.title }}
             </h1>
 
             <div
-              class="mt-3 w-full rounded-2xl bg-[#0E0B08]/82 border border-[#C8A24A]/30 px-4 py-3.5 text-right space-y-2.5 backdrop-blur-sm shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
+              class="mt-3 w-full rounded-2xl bg-[#090807]/58 border border-[#C8A24A]/35 px-4 py-3.5 text-right space-y-2.5 backdrop-blur-[2px] shadow-[0_8px_28px_rgba(0,0,0,0.5)]"
             >
               <p
                 v-for="(para, pIdx) in introParagraphs"
                 :key="pIdx"
-                class="text-[12.5px] sm:text-[13px] leading-[1.7] text-[#EDE3CC]"
+                class="text-[12.5px] sm:text-[13px] leading-[1.75] text-[#F5ECD8] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]"
               >
                 {{ para }}
               </p>
             </div>
 
-            <p class="mt-3 text-[13.5px] font-bold text-[#F3D58D] leading-snug">
+            <p class="mt-3.5 text-[13.5px] font-bold text-[#F5DA93] leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               {{ survey.subtitle }}
             </p>
 
@@ -90,7 +105,7 @@
             </button>
           </div>
 
-          <JordanFooterWave />
+          <JordanFooterWave class="relative z-10" />
         </section>
 
         <!-- SCREEN 1: STUDENT BASIC INFO (SECTION 1) -->
