@@ -4,8 +4,11 @@
     <main
       class="phone-card-shell relative w-full min-h-[100dvh] sm:min-h-[780px] sm:max-w-[420px] sm:rounded-[30px] sm:border sm:border-[#C8A24A]/35 flex flex-col overflow-hidden"
     >
-      <!-- Hero Campus & Graduate Background Layer -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-[350px] overflow-hidden z-0">
+      <!-- Hero Campus & Graduate Background Layer (shown on inner screens; start screen uses unified composite hero) -->
+      <div
+        v-if="screen !== 'start'"
+        class="pointer-events-none absolute inset-x-0 top-0 h-[350px] overflow-hidden z-0"
+      >
         <img
           src="/images/hero-campus-gold.png?v=2"
           alt=""
@@ -56,52 +59,52 @@
         <section
           v-if="screen === 'start'"
           key="start"
-          class="relative z-10 flex-1 flex flex-col justify-between overflow-hidden"
+          class="relative z-10 flex-1 flex flex-col justify-between overflow-hidden bg-[#090807]"
         >
-          <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-5 pt-4 pb-2 text-center">
-            <!-- Prominent Official Brand Logos -->
-            <BrandHeader />
-
-            <!-- Compact, Completely Seamless Wattan Booth (Zero Edges, Zero Overlap with Iman Logo) -->
-            <div
-              class="mt-3 relative w-full max-w-[360px] h-[166px] overflow-hidden"
-              style="-webkit-mask-image: radial-gradient(ellipse closest-side at 50% 52%, #000 42%, rgba(0,0,0,0.75) 66%, transparent 97%); mask-image: radial-gradient(ellipse closest-side at 50% 52%, #000 42%, rgba(0,0,0,0.75) 66%, transparent 97%);"
-            >
+          <div class="flex-1 flex flex-col items-center text-center">
+            <!-- Unified Seamless Hero Composite (Logos + Graduate + University + Wattan Booth) -->
+            <div class="relative w-full overflow-hidden">
               <img
-                src="/images/wattan-booth-showcase.png?v=3"
-                alt="مبادرة كشك وطن"
-                class="booth-dynamic-img w-full h-full object-cover object-center"
+                src="/images/start-hero-composite.jpg?v=1"
+                alt="مبادرة كشك وطن - إيمان"
+                class="w-full h-auto block select-none"
               />
+              <!-- Silky bottom fade melting the lit booth floor into the dark obsidian canvas -->
+              <div
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090807] via-[#090807]/65 to-transparent"
+              ></div>
             </div>
 
-            <h1 class="-mt-1 text-[20px] sm:text-[22px] leading-[1.3] font-extrabold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-              {{ survey.title }}
-            </h1>
+            <!-- Title, Royal Vision Copy Box & Gold CTA matching the exact reference style -->
+            <div class="-mt-5 relative z-10 w-full px-5 pb-3 flex flex-col items-center">
+              <h1 class="text-[22px] sm:text-[24px] leading-[1.3] font-extrabold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                {{ survey.title }}
+              </h1>
 
-            <!-- Crystal-Clear Royal Vision Copy Card -->
-            <div
-              class="mt-2.5 w-full rounded-2xl bg-[#110E0A]/88 border border-[#C8A24A]/25 px-4 py-3 text-right space-y-2 shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
-            >
-              <p
-                v-for="(para, pIdx) in introParagraphs"
-                :key="pIdx"
-                class="text-[12.5px] sm:text-[13px] leading-[1.68] text-[#F5ECD8]"
+              <div
+                class="mt-3 w-full rounded-2xl bg-[#110F0C]/92 border border-[#D4AF37]/65 px-4 py-3.5 text-right space-y-2 shadow-[0_8px_28px_rgba(0,0,0,0.65)]"
               >
-                {{ para }}
+                <p
+                  v-for="(para, pIdx) in introParagraphs"
+                  :key="pIdx"
+                  class="text-[13px] sm:text-[13.5px] leading-[1.72] text-[#F5ECD8]"
+                >
+                  {{ para }}
+                </p>
+              </div>
+
+              <p class="mt-3 text-[13.5px] font-bold text-[#F5DA93] leading-snug">
+                {{ survey.subtitle }}
               </p>
+
+              <button
+                type="button"
+                class="gold-cta-btn mt-3.5 w-full py-3.5 rounded-xl font-extrabold text-[16px] cursor-pointer"
+                @click="goToStudentInfo"
+              >
+                ابدأ الاستبيان
+              </button>
             </div>
-
-            <p class="mt-2.5 text-[13.5px] font-bold text-[#F5DA93] leading-snug">
-              {{ survey.subtitle }}
-            </p>
-
-            <button
-              type="button"
-              class="gold-cta-btn mt-3 w-full py-3.5 rounded-xl font-extrabold text-[16px] cursor-pointer"
-              @click="goToStudentInfo"
-            >
-              ابدأ الاستبيان
-            </button>
           </div>
 
           <JordanFooterWave class="relative z-10" />
