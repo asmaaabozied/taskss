@@ -58,47 +58,56 @@
           key="start"
           class="relative z-10 flex-1 flex flex-col justify-between overflow-hidden"
         >
-          <!-- Subtle Wattan Booth backdrop behind title & intro card -->
-          <div class="pointer-events-none absolute inset-x-0 top-[35%] bottom-[11%] z-0 overflow-hidden">
-            <img
-              src="/images/wattan-booth-bg.png?v=1"
-              alt=""
-              class="w-full h-full object-cover object-center opacity-[0.38]"
-            />
-            <div
-              class="absolute inset-0 bg-gradient-to-b from-[#090807] via-[#090807]/20 to-[#090807]"
-            ></div>
-            <div
-              class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_32%,#090807_94%)]"
-            ></div>
-          </div>
+          <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-5 pt-3 pb-2 text-center">
+            <!-- Official Brand Logos (compact so showcase + copy + CTA all fit cleanly) -->
+            <BrandHeader compact />
 
-          <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pt-5 pb-3 text-center">
-            <BrandHeader />
-
-            <h1 class="mt-3.5 text-[22px] sm:text-[24px] leading-[1.35] font-extrabold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-              {{ survey.title }}
-            </h1>
-
+            <!-- Dynamic Gold-Framed Wattan Booth Showcase -->
             <div
-              class="mt-3 w-full rounded-2xl bg-[#090807]/58 border border-[#C8A24A]/35 px-4 py-3.5 text-right space-y-2.5 backdrop-blur-[2px] shadow-[0_8px_28px_rgba(0,0,0,0.5)]"
+              class="mt-2.5 relative w-full rounded-2xl overflow-hidden border border-[#E5BE67]/55 shadow-[0_12px_34px_rgba(212,175,55,0.22)] bg-[#0E0B08]"
+            >
+              <div class="relative w-full aspect-[16/9.6] overflow-hidden">
+                <img
+                  src="/images/wattan-booth-showcase.png?v=1"
+                  alt="مبادرة كشك وطن"
+                  class="booth-dynamic-img w-full h-full object-cover object-center"
+                />
+                <!-- Subtle bottom gradient only for title legibility while keeping booth 100% crisp -->
+                <div
+                  class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090807] via-[#090807]/65 to-transparent"
+                ></div>
+                <!-- Crisp Gold-Accented Title Overlay at Bottom Edge -->
+                <div class="absolute inset-x-0 bottom-2 px-3.5 flex items-center justify-between">
+                  <h1 class="text-[18px] sm:text-[20px] font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                    {{ survey.title }}
+                  </h1>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#D4AF37]/20 border border-[#F5DA93]/55 text-[10px] font-bold text-[#FFF0BE] backdrop-blur-sm">
+                    كشك وطن
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Crystal-Clear Royal Vision Copy Card -->
+            <div
+              class="mt-3 w-full rounded-2xl bg-[#110E0A]/92 border border-[#C8A24A]/30 px-4 py-3 text-right space-y-2 shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
             >
               <p
                 v-for="(para, pIdx) in introParagraphs"
                 :key="pIdx"
-                class="text-[12.5px] sm:text-[13px] leading-[1.75] text-[#F5ECD8] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]"
+                class="text-[12.5px] sm:text-[13px] leading-[1.7] text-[#F5ECD8]"
               >
                 {{ para }}
               </p>
             </div>
 
-            <p class="mt-3.5 text-[13.5px] font-bold text-[#F5DA93] leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+            <p class="mt-2.5 text-[13.5px] font-bold text-[#F5DA93] leading-snug">
               {{ survey.subtitle }}
             </p>
 
             <button
               type="button"
-              class="gold-cta-btn mt-4 w-full py-3.5 rounded-xl font-extrabold text-[16px] cursor-pointer"
+              class="gold-cta-btn mt-3 w-full py-3.5 rounded-xl font-extrabold text-[16px] cursor-pointer"
               @click="goToStudentInfo"
             >
               ابدأ الاستبيان
