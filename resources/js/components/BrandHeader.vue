@@ -2,13 +2,13 @@
   <!-- Mini horizontal logo variant for Admin header -->
   <div v-if="variant === 'mini'" class="inline-flex items-center gap-3 select-none">
     <img
-      src="/images/kushk-watan-logo.png"
+      src="/images/kushk-watan-logo.png?v=2"
       alt="كشك وطن"
       class="h-9 sm:h-10 w-auto object-contain shrink-0 drop-shadow-[0_2px_8px_rgba(229,190,103,0.2)]"
       draggable="false"
     />
     <img
-      src="/images/iman-jordanian-logo.png"
+      src="/images/iman-jordanian-logo.png?v=2"
       alt="إيمان - IMAN JORDANIAN"
       class="h-11 sm:h-12 w-auto object-contain shrink-0 drop-shadow-[0_2px_10px_rgba(212,175,55,0.3)]"
       draggable="false"
@@ -23,7 +23,7 @@
   >
     <!-- Official Kushk Watan Logo -->
     <img
-      src="/images/kushk-watan-logo.png"
+      src="/images/kushk-watan-logo.png?v=2"
       alt="كشك وطن"
       class="h-auto object-contain"
       :class="
@@ -36,7 +36,7 @@
 
     <!-- Official Iman Jordanian Gold Crown Logo -->
     <img
-      src="/images/iman-jordanian-logo.png"
+      src="/images/iman-jordanian-logo.png?v=2"
       alt="إيمان - IMAN JORDANIAN"
       class="h-auto object-contain"
       :class="

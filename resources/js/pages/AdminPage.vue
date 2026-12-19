@@ -17,7 +17,7 @@
         <div class="mt-4 text-center">
           <h1 class="text-xl font-extrabold text-white">لوحة تحكم الإدارة</h1>
           <p class="mt-1 text-xs text-[#C4B28D]">
-            قم بتسجيل الدخول لعرض إحصائيات الاستبيان وتصدير النتائج
+            قم بتسجيل الدخول لعرض إحصائيات مبادرة كشك وطن وتصدير النتائج
           </p>
         </div>
 
@@ -63,7 +63,6 @@
           </button>
         </form>
 
-        <!-- Helpful test credentials box -->
         <div class="mt-6 pt-5 border-t border-[#C8A24A]/15 text-center">
           <p class="text-[11px] text-[#9E8E6D] mb-2">بيانات الدخول الافتراضية للتجربة:</p>
           <button
@@ -96,7 +95,7 @@
             <BrandHeader variant="mini" />
             <div class="border-r border-[#C8A24A]/25 pr-3">
               <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">
-                لوحة تحكم استبيان إيمان
+                لوحة تحكم مبادرة كشك وطن
               </h1>
               <p class="text-xs text-[#B6A47E]">
                 مرحباً، {{ adminUser?.name || 'المدير' }}
@@ -105,6 +104,23 @@
           </div>
 
           <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+            <!-- University Filter -->
+            <select
+              v-if="stats?.demographics?.by_university?.length"
+              v-model="selectedUniversity"
+              class="rounded-xl bg-[#16120C] border border-[#C8A24A]/35 px-3 py-2 text-xs font-bold text-[#F3D58D] focus:outline-none focus:border-[#F5DA93]"
+              @change="onUniversityChange"
+            >
+              <option value="">جميع الجامعات</option>
+              <option
+                v-for="u in stats.demographics.by_university"
+                :key="u.label"
+                :value="u.label"
+              >
+                {{ u.label }} ({{ u.count }})
+              </option>
+            </select>
+
             <router-link
               to="/"
               class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#16120C] hover:bg-[#211B11] border border-[#C8A24A]/25 text-xs font-bold text-[#E9D7AE] transition"
@@ -147,7 +163,6 @@
 
       <!-- Main Content -->
       <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
-        <!-- Loading State -->
         <div
           v-if="loadingDashboard && !stats"
           class="py-24 flex flex-col items-center justify-center text-center"
@@ -161,13 +176,26 @@
           <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
             <div class="rounded-2xl bg-[#110E0A] border border-[#C8A24A]/30 p-5">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-[#B9A782]">إجمالي المشاركات</span>
+                <span class="text-xs font-semibold text-[#B9A782]">إجمالي المسجلين</span>
                 <Users class="w-5 h-5 text-[#F3D58D]" />
               </div>
               <p class="mt-3 text-3xl font-extrabold gold-text-gradient tabular-nums">
                 {{ stats.summary.total_responses }}
               </p>
-              <p class="mt-1 text-[11px] text-[#8E7E5F]">مجموع الاستبيانات المكتملة</p>
+              <p class="mt-1 text-[11px] text-[#8E7E5F]">
+                {{ selectedUniversity ? selectedUniversity : 'مجموع الاستبيانات المكتملة' }}
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#110E0A] border border-[#C8A24A]/25 p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#B9A782]">الجامعات المشاركة</span>
+                <Building2 class="w-5 h-5 text-[#E5BE67]" />
+              </div>
+              <p class="mt-3 text-3xl font-extrabold text-white tabular-nums">
+                {{ stats.summary.universities_count }}
+              </p>
+              <p class="mt-1 text-[11px] text-[#8E7E5F]">جامعة أردنية مسجلة</p>
             </div>
 
             <div class="rounded-2xl bg-[#110E0A] border border-[#C8A24A]/25 p-5">
@@ -184,32 +212,83 @@
             <div class="rounded-2xl bg-[#110E0A] border border-[#C8A24A]/25 p-5">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-[#B9A782]">آخر 7 أيام</span>
-                <TrendingUp class="w-5 h-5 text-[#E5BE67]" />
+                <TrendingUp class="w-5 h-5 text-[#D8B45E]" />
               </div>
               <p class="mt-3 text-3xl font-extrabold text-white tabular-nums">
                 {{ stats.summary.week_responses }}
               </p>
               <p class="mt-1 text-[11px] text-[#8E7E5F]">المشاركات الأسبوعية</p>
             </div>
+          </section>
 
-            <div class="rounded-2xl bg-[#110E0A] border border-[#C8A24A]/25 p-5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-[#B9A782]">عدد الأسئلة</span>
-                <ClipboardList class="w-5 h-5 text-[#D8B45E]" />
+          <!-- University & Major Demographics Breakdown -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- By University -->
+            <div class="rounded-2xl bg-[#110E0A] border border-[#C8A24A]/25 p-5 shadow-lg">
+              <h2 class="text-base font-extrabold text-white mb-1">المسجلون حسب الجامعة</h2>
+              <p class="text-xs text-[#9E8E6D] mb-4">انقر على أي جامعة لتصفية الإحصائيات والجدول</p>
+
+              <div v-if="!stats.demographics.by_university.length" class="py-8 text-center text-xs text-[#8E7E5F]">
+                لا توجد بيانات جامعات بعد.
               </div>
-              <p class="mt-3 text-3xl font-extrabold text-white tabular-nums">
-                {{ stats.summary.questions_count }}
-              </p>
-              <p class="mt-1 text-[11px] text-[#8E7E5F]">7 اختيار من متعدد + 1 ملاحظات</p>
+              <div v-else class="space-y-2.5 max-h-[280px] overflow-y-auto pl-1">
+                <button
+                  v-for="row in stats.demographics.by_university"
+                  :key="row.label"
+                  type="button"
+                  class="w-full text-right group cursor-pointer"
+                  @click="toggleUniversityFilter(row.label)"
+                >
+                  <div class="flex items-center justify-between text-xs mb-1">
+                    <span
+                      class="font-bold transition"
+                      :class="selectedUniversity === row.label ? 'text-[#F5DA93]' : 'text-[#EDE3CC] group-hover:text-[#F5DA93]'"
+                    >
+                      {{ row.label }}
+                    </span>
+                    <span class="font-extrabold text-[#E5BE67] tabular-nums">{{ row.count }}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-[#1F1910] overflow-hidden">
+                    <div
+                      class="h-full rounded-full bg-gradient-to-l from-[#FFF0BE] via-[#E5BE67] to-[#B8862D]"
+                      :style="{ width: Math.max(8, Math.round((row.count / maxUniversityCount) * 100)) + '%' }"
+                    ></div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- By Faculty & Major -->
+            <div class="rounded-2xl bg-[#110E0A] border border-[#C8A24A]/25 p-5 shadow-lg">
+              <h2 class="text-base font-extrabold text-white mb-1">التخصصات والكليات الأكثر تسجيلاً</h2>
+              <p class="text-xs text-[#9E8E6D] mb-4">أعلى 10 كليات وتخصصات بين الطلبة المسجلين</p>
+
+              <div v-if="!stats.demographics.by_major.length" class="py-8 text-center text-xs text-[#8E7E5F]">
+                لا توجد بيانات تخصصات بعد.
+              </div>
+              <div v-else class="space-y-2.5 max-h-[280px] overflow-y-auto pl-1">
+                <div v-for="row in stats.demographics.by_major" :key="row.label">
+                  <div class="flex items-center justify-between text-xs mb-1">
+                    <span class="font-semibold text-[#EDE3CC]">{{ row.label }}</span>
+                    <span class="font-extrabold text-[#E5BE67] tabular-nums">{{ row.count }}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-[#1F1910] overflow-hidden">
+                    <div
+                      class="h-full rounded-full bg-gradient-to-l from-[#D8B45E] to-[#8F6B24]"
+                      :style="{ width: Math.max(8, Math.round((row.count / maxMajorCount) * 100)) + '%' }"
+                    ></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
 
-          <!-- Charts Section: One chart per question -->
+          <!-- Charts Section: Choice Questions (Single + Multiple) -->
           <section>
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h2 class="text-lg font-extrabold text-white">تحليل إجابات الأسئلة</h2>
-                <p class="text-xs text-[#A89673]">رسم بياني تفصيلي لكل سؤال من أسئلة الاستبيان</p>
+                <h2 class="text-lg font-extrabold text-white">تحليل الاحتياجات والدورات والمهارات الأكثر طلباً</h2>
+                <p class="text-xs text-[#A89673]">رسم بياني تفصيلي لكل سؤال من أسئلة المبادرة</p>
               </div>
             </div>
 
@@ -218,13 +297,13 @@
                 v-for="(q, idx) in choiceQuestions"
                 :key="q.id"
                 :question="q"
-                :chart-type="idx % 3 === 1 ? 'doughnut' : 'bar'"
+                :chart-type="q.type === 'single_choice' && q.options.length <= 3 ? 'doughnut' : 'bar'"
               />
 
-              <!-- Question 8: Free Text Notes Card -->
+              <!-- Free Text Notes Card -->
               <div
                 v-if="textQuestion"
-                class="rounded-2xl bg-[#110E0A] border border-[#C8A24A]/25 p-5 flex flex-col shadow-lg"
+                class="rounded-2xl bg-[#110E0A] border border-[#C8A24A]/25 p-5 flex flex-col shadow-lg md:col-span-2"
               >
                 <div class="flex items-start justify-between gap-3 mb-4">
                   <div class="flex items-center gap-2.5">
@@ -249,7 +328,7 @@
                   لا توجد ملاحظات نصية مسجلة حتى الآن.
                 </div>
 
-                <div v-else class="space-y-2.5 max-h-[340px] overflow-y-auto pl-1">
+                <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[340px] overflow-y-auto pl-1">
                   <div
                     v-for="note in textQuestion.text_answers"
                     :key="note.id"
@@ -259,7 +338,7 @@
                       {{ note.text }}
                     </p>
                     <div class="mt-2 flex items-center justify-between text-[11px] text-[#8E7D5D]">
-                      <span>رد #{{ note.response_id }}</span>
+                      <span>{{ note.student_name || ('رد #' + note.response_id) }} — {{ note.university_name || '' }}</span>
                       <span>{{ formatDate(note.submitted_at) }}</span>
                     </div>
                   </div>
@@ -272,19 +351,19 @@
           <section class="rounded-2xl bg-[#110E0A] border border-[#C8A24A]/25 overflow-hidden shadow-lg">
             <div class="p-5 border-b border-[#C8A24A]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 class="text-lg font-extrabold text-white">جدول جميع المشاركات</h2>
+                <h2 class="text-lg font-extrabold text-white">قاعدة بيانات الطلبة المسجلين</h2>
                 <p class="text-xs text-[#A89673]">
-                  عرض تفصيلي لكل رد محفوظ في قاعدة البيانات ({{ responsesMeta.total }} مشاركة)
+                  عرض تفصيلي لبيانات الطلبة وإجاباتهم ({{ responsesMeta.total }} طالب)
                 </p>
               </div>
 
               <div class="flex items-center gap-2.5">
-                <div class="relative w-full sm:w-64">
+                <div class="relative w-full sm:w-72">
                   <Search class="w-4 h-4 text-[#9E8E6D] absolute right-3 top-1/2 -translate-y-1/2" />
                   <input
                     v-model="searchQuery"
                     type="text"
-                    placeholder="بحث في الإجابات أو الملاحظات..."
+                    placeholder="بحث بالاسم، الجامعة، التخصص، أو الإجابة..."
                     class="w-full rounded-xl bg-[#090806] border border-[#C8A24A]/35 focus:border-[#F5DA93] focus:outline-none pr-9 pl-3 py-2 text-xs text-white placeholder-[#7B6D52]"
                     @input="debouncedSearch"
                   />
@@ -293,15 +372,22 @@
             </div>
 
             <div class="overflow-x-auto">
-              <table class="w-full text-right border-collapse min-w-[1050px]">
+              <table class="w-full text-right border-collapse min-w-[1600px]">
                 <thead>
                   <tr class="bg-[#18130C] border-b border-[#C8A24A]/20 text-[11px] font-bold text-[#E6C87A]">
-                    <th class="py-3.5 px-4 whitespace-nowrap">#</th>
-                    <th class="py-3.5 px-4 whitespace-nowrap">تاريخ الإرسال</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">رمز التأكيد</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">اسم الطالب</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">الرقم الجامعي</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">الجامعة</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">الكلية والتخصص</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">السنة</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">الهاتف</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">البريد الإلكتروني</th>
+                    <th class="py-3.5 px-3 whitespace-nowrap">تاريخ التسجيل</th>
                     <th
                       v-for="q in tableQuestions"
                       :key="q.id"
-                      class="py-3.5 px-4 min-w-[150px]"
+                      class="py-3.5 px-3 min-w-[180px]"
                     >
                       س{{ q.order }}: {{ q.text }}
                     </th>
@@ -309,12 +395,12 @@
                 </thead>
                 <tbody class="divide-y divide-[#C8A24A]/10 text-xs">
                   <tr v-if="loadingTable">
-                    <td :colspan="tableQuestions.length + 2" class="py-12 text-center text-[#A89673]">
+                    <td :colspan="tableQuestions.length + 9" class="py-12 text-center text-[#A89673]">
                       جاري تحميل البيانات...
                     </td>
                   </tr>
                   <tr v-else-if="responsesList.length === 0">
-                    <td :colspan="tableQuestions.length + 2" class="py-12 text-center text-[#A89673]">
+                    <td :colspan="tableQuestions.length + 9" class="py-12 text-center text-[#A89673]">
                       لا توجد مشاركات مطابقة للبحث.
                     </td>
                   </tr>
@@ -324,24 +410,39 @@
                     :key="row.id"
                     class="hover:bg-[#1B150D]/70 transition-colors"
                   >
-                    <td class="py-3 px-4 font-bold text-[#F3D58D] tabular-nums whitespace-nowrap">
-                      #{{ row.id }}
+                    <td class="py-3 px-3 font-bold text-[#F3D58D] tabular-nums whitespace-nowrap" dir="ltr">
+                      {{ row.confirmation_code || ('#' + row.id) }}
                     </td>
-                    <td class="py-3 px-4 text-[#B9A782] whitespace-nowrap tabular-nums">
+                    <td class="py-3 px-3 font-bold text-white whitespace-nowrap">
+                      {{ row.student_name || '—' }}
+                    </td>
+                    <td class="py-3 px-3 text-[#CFC0A0] tabular-nums whitespace-nowrap">
+                      {{ row.university_id || '—' }}
+                    </td>
+                    <td class="py-3 px-3 text-[#F3D58D] whitespace-nowrap">
+                      {{ row.university_name || '—' }}
+                    </td>
+                    <td class="py-3 px-3 text-[#EFE7D5] whitespace-nowrap">
+                      {{ row.faculty_major || '—' }}
+                    </td>
+                    <td class="py-3 px-3 text-[#CFC0A0] whitespace-nowrap">
+                      {{ row.academic_year || '—' }}
+                    </td>
+                    <td class="py-3 px-3 text-[#CFC0A0] tabular-nums whitespace-nowrap" dir="ltr">
+                      {{ row.phone || '—' }}
+                    </td>
+                    <td class="py-3 px-3 text-[#CFC0A0] whitespace-nowrap" dir="ltr">
+                      {{ row.email || '—' }}
+                    </td>
+                    <td class="py-3 px-3 text-[#B9A782] whitespace-nowrap tabular-nums">
                       {{ formatDate(row.submitted_at) }}
                     </td>
                     <td
                       v-for="q in tableQuestions"
                       :key="q.id"
-                      class="py-3 px-4 text-[#EFE7D5] max-w-[240px]"
+                      class="py-3 px-3 text-[#EFE7D5] max-w-[260px]"
                     >
-                      <span
-                        v-if="q.type === 'single_choice'"
-                        class="inline-block px-2.5 py-1 rounded-lg bg-[#1A150E] border border-[#C8A24A]/20 text-[11px]"
-                      >
-                        {{ row.answers[String(q.id)] || '—' }}
-                      </span>
-                      <span v-else class="line-clamp-2 leading-relaxed text-[#D8CBB0]">
+                      <span class="line-clamp-2 leading-relaxed text-[11.5px]">
                         {{ row.answers[String(q.id)] || '—' }}
                       </span>
                     </td>
@@ -387,8 +488,8 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue';
 import {
+  Building2,
   CalendarCheck,
-  ClipboardList,
   Download,
   ExternalLink,
   Loader2,
@@ -418,6 +519,7 @@ const loadingTable = ref(false);
 const exporting = ref(false);
 
 const stats = ref(null);
+const selectedUniversity = ref('');
 const tableQuestions = ref([]);
 const responsesList = ref([]);
 const responsesMeta = ref({
@@ -430,10 +532,17 @@ const searchQuery = ref('');
 let searchTimeout = null;
 
 const choiceQuestions = computed(() =>
-  (stats.value?.questions || []).filter((q) => q.type === 'single_choice')
+  (stats.value?.questions || []).filter((q) => q.type === 'single_choice' || q.type === 'multiple_choice')
 );
 const textQuestion = computed(() =>
   (stats.value?.questions || []).find((q) => q.type === 'text') || null
+);
+
+const maxUniversityCount = computed(() =>
+  Math.max(1, ...(stats.value?.demographics?.by_university || []).map((r) => r.count))
+);
+const maxMajorCount = computed(() =>
+  Math.max(1, ...(stats.value?.demographics?.by_major || []).map((r) => r.count))
 );
 
 function fillDemoCredentials() {
@@ -485,7 +594,7 @@ async function handleLogout() {
       headers: authHeaders(),
     });
   } catch {
-    // ignore network errors on logout
+    // ignore
   }
   clearSession();
 }
@@ -495,11 +604,17 @@ function clearSession() {
   adminUser.value = null;
   stats.value = null;
   responsesList.value = [];
+  selectedUniversity.value = '';
   localStorage.removeItem(TOKEN_KEY);
 }
 
 async function fetchStats() {
-  const res = await fetch('/v1/admin/stats', { headers: authHeaders() });
+  const params = new URLSearchParams();
+  if (selectedUniversity.value) {
+    params.set('university', selectedUniversity.value);
+  }
+  const qs = params.toString() ? `?${params.toString()}` : '';
+  const res = await fetch(`/v1/admin/stats${qs}`, { headers: authHeaders() });
   if (res.status === 401) {
     clearSession();
     return;
@@ -517,6 +632,9 @@ async function fetchResponses(page = 1) {
     });
     if (searchQuery.value.trim()) {
       params.set('search', searchQuery.value.trim());
+    }
+    if (selectedUniversity.value) {
+      params.set('university', selectedUniversity.value);
     }
     const res = await fetch(`/v1/admin/responses?${params.toString()}`, {
       headers: authHeaders(),
@@ -557,6 +675,15 @@ async function refreshAll() {
   }
 }
 
+function onUniversityChange() {
+  Promise.all([fetchStats(), fetchResponses(1)]);
+}
+
+function toggleUniversityFilter(univ) {
+  selectedUniversity.value = selectedUniversity.value === univ ? '' : univ;
+  onUniversityChange();
+}
+
 function debouncedSearch() {
   clearTimeout(searchTimeout);
   searchTimeout = setTimeout(() => {
@@ -567,7 +694,12 @@ function debouncedSearch() {
 async function exportCsv() {
   exporting.value = true;
   try {
-    const res = await fetch('/v1/admin/export', {
+    const params = new URLSearchParams();
+    if (selectedUniversity.value) {
+      params.set('university', selectedUniversity.value);
+    }
+    const qs = params.toString() ? `?${params.toString()}` : '';
+    const res = await fetch(`/v1/admin/export${qs}`, {
       headers: {
         Authorization: `Bearer ${token.value}`,
       },
@@ -580,7 +712,7 @@ async function exportCsv() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `iman-survey-responses-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `kushk-watan-survey-responses-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();

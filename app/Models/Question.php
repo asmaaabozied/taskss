@@ -10,15 +10,18 @@ class Question extends Model
 {
     protected $fillable = [
         'survey_id',
+        'section',
         'order',
         'text',
         'type',
         'is_required',
+        'allow_other',
     ];
 
     protected $casts = [
         'order' => 'integer',
         'is_required' => 'boolean',
+        'allow_other' => 'boolean',
     ];
 
     public function survey(): BelongsTo

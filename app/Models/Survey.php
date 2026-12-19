@@ -10,6 +10,7 @@ class Survey extends Model
     protected $fillable = [
         'title',
         'subtitle',
+        'description',
         'slug',
         'is_active',
     ];

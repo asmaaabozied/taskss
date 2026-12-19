@@ -10,6 +10,15 @@ class Response extends Model
 {
     protected $fillable = [
         'survey_id',
+        'student_name',
+        'university_id',
+        'university_name',
+        'faculty_major',
+        'academic_year',
+        'phone',
+        'email',
+        'consent_accepted',
+        'confirmation_code',
         'submitted_at',
         'ip_address',
         'user_agent',
@@ -17,6 +26,7 @@ class Response extends Model
 
     protected $casts = [
         'submitted_at' => 'datetime',
+        'consent_accepted' => 'boolean',
     ];
 
     public function survey(): BelongsTo

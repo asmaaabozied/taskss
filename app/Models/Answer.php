@@ -12,6 +12,7 @@ class Answer extends Model
         'question_id',
         'option_id',
         'text_answer',
+        'other_text',
     ];
 
     public function response(): BelongsTo
