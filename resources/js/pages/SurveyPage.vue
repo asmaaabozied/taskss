@@ -7,7 +7,7 @@
       <!-- Hero Campus & Graduate Background Layer -->
       <div class="pointer-events-none absolute inset-x-0 top-0 h-[360px] overflow-hidden z-0">
         <img
-          src="/images/hero-campus-gold.png"
+          src="/images/hero-booth-gold.png?v=1"
           alt=""
           class="w-full h-full object-cover object-top opacity-85 scale-[1.03]"
         />
