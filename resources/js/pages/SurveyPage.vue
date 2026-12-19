@@ -62,23 +62,23 @@
           class="relative z-10 flex-1 flex flex-col justify-between overflow-hidden bg-[#0E0C0A]"
         >
           <div class="flex-1 flex flex-col items-center text-center">
-            <!-- Unified Seamless Hero Composite (Logos + Graduate + University + Wattan Booth + Full Lit Floor & Robot) -->
+            <!-- Unified Seamless Hero Composite (Logos + Graduate + University + Full Wattan Booth + Full Reflective Floor & Full Standing Robot) -->
             <div class="relative w-full overflow-hidden">
               <img
-                src="/images/start-hero-composite.jpg?v=2"
+                src="/images/start-hero-composite.jpg?v=3"
                 alt="مبادرة كشك وطن - إيمان"
                 class="w-full h-auto block select-none"
               />
-              <!-- Soft warm studio-floor feather (no sudden black cutoff; floor glow spreads naturally downward) -->
+              <!-- Smooth bottom blend melting the lower reflective studio floor naturally into the dark floor below (keeps robot feet & chairs 100% clear) -->
               <div
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#191511] via-[#191511]/45 to-transparent"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#16130F] via-[#16130F]/55 to-transparent"
               ></div>
             </div>
 
-            <!-- Warm Spreading Floor Shadow + Title Closer to Booth Floor + Royal Vision Box & CTA -->
+            <!-- Warm Spreading Floor Shadow + Title + Royal Vision Box & CTA -->
             <div
-              class="-mt-2.5 relative z-10 w-full px-5 pt-1 pb-3 flex flex-col items-center"
-              style="background: radial-gradient(ellipse 92% 42% at 50% 0%, rgba(122, 102, 74, 0.34) 0%, rgba(28, 24, 19, 0.94) 48%, #0C0A08 100%);"
+              class="-mt-1 relative z-10 w-full px-5 pt-1 pb-3 flex flex-col items-center"
+              style="background: linear-gradient(180deg, #16130F 0%, #120F0C 32%, #0B0908 100%);"
             >
               <h1
                 class="inline-flex items-center justify-center gap-2.5 text-[23px] sm:text-[25px] leading-[1.25] font-extrabold text-white"
