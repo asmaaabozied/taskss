@@ -62,10 +62,10 @@
             <!-- Prominent Official Brand Logos -->
             <BrandHeader />
 
-            <!-- Compact, Borderless, Seamlessly Feathered Wattan Booth (Color-Matched to University Hero) -->
+            <!-- Compact, Completely Seamless Wattan Booth (Zero Edges, Zero Overlap with Iman Logo) -->
             <div
-              class="mt-1 relative w-[86%] max-w-[306px] h-[154px] overflow-hidden"
-              style="-webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 56%, transparent 100%); mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 56%, transparent 100%);"
+              class="mt-3 relative w-full max-w-[360px] h-[166px] overflow-hidden"
+              style="-webkit-mask-image: radial-gradient(ellipse closest-side at 50% 52%, #000 42%, rgba(0,0,0,0.75) 66%, transparent 97%); mask-image: radial-gradient(ellipse closest-side at 50% 52%, #000 42%, rgba(0,0,0,0.75) 66%, transparent 97%);"
             >
               <img
                 src="/images/wattan-booth-showcase.png?v=3"
