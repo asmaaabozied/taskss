@@ -7,15 +7,15 @@
       <!-- Hero Campus & Graduate Background Layer -->
       <div class="pointer-events-none absolute inset-x-0 top-0 h-[360px] overflow-hidden z-0">
         <img
-          src="/images/hero-booth-gold.png?v=1"
+          src="/images/hero-booth-gold.png?v=2"
           alt=""
-          class="w-full h-full object-cover object-top opacity-85 scale-[1.03]"
+          class="w-full h-full object-cover object-top opacity-95"
         />
         <div
-          class="absolute inset-0 bg-gradient-to-b from-[#090807]/35 via-[#090807]/35 to-[#090807]"
+          class="absolute inset-0 bg-gradient-to-b from-[#090807]/10 via-[#090807]/18 to-[#090807]"
         ></div>
         <div
-          class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090807] via-[#090807]/90 to-transparent"
+          class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#090807] via-[#090807]/85 to-transparent"
         ></div>
       </div>
 
