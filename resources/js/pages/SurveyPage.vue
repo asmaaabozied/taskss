@@ -58,44 +58,34 @@
           key="start"
           class="relative z-10 flex-1 flex flex-col justify-between overflow-hidden"
         >
-          <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-5 pt-3 pb-2 text-center">
-            <!-- Official Brand Logos (compact so showcase + copy + CTA all fit cleanly) -->
-            <BrandHeader compact />
+          <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-5 pt-4 pb-2 text-center">
+            <!-- Prominent Official Brand Logos -->
+            <BrandHeader />
 
-            <!-- Dynamic Gold-Framed Wattan Booth Showcase -->
+            <!-- Compact, Borderless, Seamlessly Feathered Wattan Booth (Color-Matched to University Hero) -->
             <div
-              class="mt-2.5 relative w-full rounded-2xl overflow-hidden border border-[#E5BE67]/55 shadow-[0_12px_34px_rgba(212,175,55,0.22)] bg-[#0E0B08]"
+              class="mt-1 relative w-[86%] max-w-[306px] h-[154px] overflow-hidden"
+              style="-webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 56%, transparent 100%); mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 56%, transparent 100%);"
             >
-              <div class="relative w-full aspect-[16/9.6] overflow-hidden">
-                <img
-                  src="/images/wattan-booth-showcase.png?v=1"
-                  alt="مبادرة كشك وطن"
-                  class="booth-dynamic-img w-full h-full object-cover object-center"
-                />
-                <!-- Subtle bottom gradient only for title legibility while keeping booth 100% crisp -->
-                <div
-                  class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090807] via-[#090807]/65 to-transparent"
-                ></div>
-                <!-- Crisp Gold-Accented Title Overlay at Bottom Edge -->
-                <div class="absolute inset-x-0 bottom-2 px-3.5 flex items-center justify-between">
-                  <h1 class="text-[18px] sm:text-[20px] font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-                    {{ survey.title }}
-                  </h1>
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#D4AF37]/20 border border-[#F5DA93]/55 text-[10px] font-bold text-[#FFF0BE] backdrop-blur-sm">
-                    كشك وطن
-                  </span>
-                </div>
-              </div>
+              <img
+                src="/images/wattan-booth-showcase.png?v=3"
+                alt="مبادرة كشك وطن"
+                class="booth-dynamic-img w-full h-full object-cover object-center"
+              />
             </div>
+
+            <h1 class="-mt-1 text-[20px] sm:text-[22px] leading-[1.3] font-extrabold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+              {{ survey.title }}
+            </h1>
 
             <!-- Crystal-Clear Royal Vision Copy Card -->
             <div
-              class="mt-3 w-full rounded-2xl bg-[#110E0A]/92 border border-[#C8A24A]/30 px-4 py-3 text-right space-y-2 shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
+              class="mt-2.5 w-full rounded-2xl bg-[#110E0A]/88 border border-[#C8A24A]/25 px-4 py-3 text-right space-y-2 shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
             >
               <p
                 v-for="(para, pIdx) in introParagraphs"
                 :key="pIdx"
-                class="text-[12.5px] sm:text-[13px] leading-[1.7] text-[#F5ECD8]"
+                class="text-[12.5px] sm:text-[13px] leading-[1.68] text-[#F5ECD8]"
               >
                 {{ para }}
               </p>
