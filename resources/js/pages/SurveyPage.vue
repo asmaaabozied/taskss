@@ -62,23 +62,23 @@
           class="relative z-10 flex-1 flex flex-col justify-between overflow-hidden bg-[#0E0C0A]"
         >
           <div class="flex-1 flex flex-col items-center text-center">
-            <!-- Unified Seamless Hero Composite (Logos + Graduate + University + Full Wattan Booth + Full Reflective Floor & Full Standing Robot) -->
+            <!-- Unified Seamless Hero Composite (Spacious Gap Above Booth + Zero Bottom Gap + Half-Body Robot + Full Reflective Floor) -->
             <div class="relative w-full overflow-hidden">
               <img
-                src="/images/start-hero-composite.jpg?v=4"
+                src="/images/start-hero-composite.jpg?v=5"
                 alt="مبادرة كشك وطن - إيمان"
                 class="w-full h-auto block select-none"
               />
-              <!-- Smooth bottom blend melting the lower reflective studio floor naturally into the dark floor below (keeps robot feet & chairs 100% clear) -->
+              <!-- Ultra-thin bottom edge feather keeping the lit floor tight against the title -->
               <div
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#16130F] via-[#16130F]/55 to-transparent"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[#16130F] via-[#16130F]/50 to-transparent"
               ></div>
             </div>
 
-            <!-- Warm Spreading Floor Shadow + Title + Royal Vision Box & CTA -->
+            <!-- Title Tight Against Booth Floor (No Bottom Gap) + Royal Vision Box & CTA -->
             <div
-              class="-mt-1 relative z-10 w-full px-5 pt-1 pb-3 flex flex-col items-center"
-              style="background: linear-gradient(180deg, #16130F 0%, #120F0C 32%, #0B0908 100%);"
+              class="-mt-2 relative z-10 w-full px-5 pt-0 pb-3 flex flex-col items-center"
+              style="background: linear-gradient(180deg, #16130F 0%, #120F0C 28%, #0B0908 100%);"
             >
               <h1
                 class="inline-flex items-center justify-center gap-2.5 text-[23px] sm:text-[25px] leading-[1.25] font-extrabold text-white"

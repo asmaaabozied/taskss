@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iman-survey-pwa-v14';
+const CACHE_NAME = 'iman-survey-pwa-v15';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
