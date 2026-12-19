@@ -59,7 +59,7 @@
         <section
           v-if="screen === 'start'"
           key="start"
-          class="relative z-10 flex-1 flex flex-col justify-between overflow-hidden bg-[#090807]"
+          class="relative z-10 flex-1 flex flex-col justify-between overflow-hidden bg-[#0E0C0A]"
         >
           <div class="flex-1 flex flex-col items-center text-center">
             <!-- Unified Seamless Hero Composite (Logos + Graduate + University + Wattan Booth + Full Lit Floor & Robot) -->
@@ -69,18 +69,24 @@
                 alt="مبادرة كشك وطن - إيمان"
                 class="w-full h-auto block select-none"
               />
-              <!-- Ultra-light bottom edge feather (keeps full lit floor, chair legs, and standing robot 100% bright & visible) -->
+              <!-- Soft warm studio-floor feather (no sudden black cutoff; floor glow spreads naturally downward) -->
               <div
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[#090807] via-[#090807]/35 to-transparent"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#191511] via-[#191511]/45 to-transparent"
               ></div>
             </div>
 
-            <!-- Title with Real SVG Jordan Flag (never renders as "JO"), Royal Vision Copy Box & Gold CTA -->
-            <div class="mt-1 relative z-10 w-full px-5 pb-3 flex flex-col items-center">
-              <h1 class="inline-flex items-center justify-center gap-2.5 text-[22px] sm:text-[24px] leading-[1.3] font-extrabold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+            <!-- Warm Spreading Floor Shadow + Title Closer to Booth Floor + Royal Vision Box & CTA -->
+            <div
+              class="-mt-2.5 relative z-10 w-full px-5 pt-1 pb-3 flex flex-col items-center"
+              style="background: radial-gradient(ellipse 92% 42% at 50% 0%, rgba(122, 102, 74, 0.34) 0%, rgba(28, 24, 19, 0.94) 48%, #0C0A08 100%);"
+            >
+              <h1
+                class="inline-flex items-center justify-center gap-2.5 text-[23px] sm:text-[25px] leading-[1.25] font-extrabold text-white"
+                style="text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.9);"
+              >
                 <span>{{ (survey.title || 'مبادرة كشك وطن').replace(/🇯🇴/g, '').trim() }}</span>
                 <svg
-                  class="w-8 h-[20px] rounded-[3px] shadow-[0_2px_8px_rgba(0,0,0,0.65)] shrink-0"
+                  class="w-8 h-[20px] rounded-[3px] shadow-[0_3px_10px_rgba(0,0,0,0.8)] shrink-0"
                   viewBox="0 0 36 22"
                   aria-label="علم الأردن"
                   role="img"
@@ -97,7 +103,7 @@
               </h1>
 
               <div
-                class="mt-3 w-full rounded-2xl bg-[#110F0C]/92 border border-[#D4AF37]/65 px-4 py-3.5 text-right space-y-2 shadow-[0_8px_28px_rgba(0,0,0,0.65)]"
+                class="mt-2.5 w-full rounded-2xl bg-[#151310]/88 border border-[#D8B25C]/75 px-4 py-3.5 text-right space-y-2 shadow-[0_10px_30px_rgba(0,0,0,0.7)]"
               >
                 <p
                   v-for="(para, pIdx) in introParagraphs"
