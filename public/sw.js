@@ -1,9 +1,11 @@
-const CACHE_NAME = 'iman-survey-pwa-v1';
+const CACHE_NAME = 'iman-survey-pwa-v2';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
+  '/images/kushk-watan-logo.png',
+  '/images/iman-jordanian-logo.png',
 ];
 
 self.addEventListener('install', (event) => {
